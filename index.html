@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国国际银行 · 网上银行</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="bg-emblem" aria-hidden="true">
+  <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="98" fill="none" stroke="currentColor" stroke-width="1.2"></circle>
+    <circle cx="100" cy="100" r="82" fill="none" stroke="currentColor" stroke-width="0.6"></circle>
+    <path d="M100 20 L112 80 L172 80 L122 114 L140 172 L100 136 L60 172 L78 114 L28 80 L88 80 Z" fill="currentColor" opacity="0.15"></path>
+  </svg>
+</div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">中</span>
+      <div class="brand-text">
+        <strong>中国国际银行</strong>
+        <small>CHINA INTERNATIONAL BANK</small>
+      </div>
+    </div>
+    <div id="topbarUser" class="topbar-user hidden">
+      <span class="dot"></span>
+      <span id="topbarUserName"></span>
+    </div>
+  </div>
+</header>
+
+<main class="stage">
+
+  <!-- LOGIN -->
+  <section id="view-login" class="view view-active">
+    <div class="card login-card">
+      <div class="card-ribbon"></div>
+      <h1 class="login-title">网上银行登录</h1>
+      <p class="login-sub">请输入您的用户名与密码以继续</p>
+
+      <form id="loginForm" novalidate="" autocomplete="off">
+        <label class="field">
+          <span class="field-label">用户名</span>
+          <input type="text" id="username" name="username" placeholder="请输入用户名" autocomplete="off" required="">
+        </label>
+        <label class="field">
+          <span class="field-label">密码</span>
+          <input type="password" id="password" name="password" placeholder="请输入密码" autocomplete="off" required="">
+        </label>
+
+        <p id="loginError" class="error-msg hidden">用户名或密码不正确，请重新输入。</p>
+
+        <button type="submit" class="btn btn-primary btn-block">
+          <span id="loginBtnText">登 录</span>
+          <span id="loginSpinner" class="spinner hidden"></span>
+        </button>
+      </form>
+
+      <p class="login-foot">中国国际银行 · 安全登录系统 · 请勿泄露您的账户信息</p>
+    </div>
+  </section>
+
+  <!-- PAGE 1: ACCOUNT OVERVIEW -->
+  <section id="view-account" class="view">
+    <div class="card account-card">
+      <div class="account-head">
+        <div>
+          <p class="eyebrow">账户持有人</p>
+          <h2 class="owner-name">张静</h2>
+          <p class="account-number">账号：6222 0209 0001 8834 27</p>
+        </div>
+        <div class="badge-vip">尊享贵宾客户</div>
+      </div>
+
+      <div class="balance-block">
+        <p class="eyebrow">活期账户余额</p>
+        <p class="balance-amount">$3,000,000.00</p>
+        <p class="balance-sub">美元 · 可用余额</p>
+      </div>
+
+      <div class="account-actions">
+        <button id="btnGoTransfer" class="btn btn-primary">转账汇款</button>
+        <button class="btn btn-ghost" type="button">查看明细</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: TRANSFER FORM -->
+  <section id="view-transfer" class="view">
+    <div class="card transfer-card">
+      <button class="btn-back" id="btnBackToAccount" type="button">← 返回账户首页</button>
+      <h2 class="section-title">转账汇款</h2>
+      <p class="section-sub">请填写收款方信息以及转账金额</p>
+
+      <form id="transferForm" novalidate="">
+        <label class="field">
+          <span class="field-label">收款银行名称</span>
+          <input type="text" id="bankName" placeholder="例如：中国建设银行" required="">
+        </label>
+        <label class="field">
+          <span class="field-label">收款人姓名</span>
+          <input type="text" id="payeeName" placeholder="请输入收款人姓名" required="">
+        </label>
+        <label class="field">
+          <span class="field-label">收款账号</span>
+          <input type="text" id="payeeAccount" placeholder="请输入收款账号" required="">
+        </label>
+        <label class="field">
+          <span class="field-label">转账金额（美元）</span>
+          <input type="number" id="transferAmount" placeholder="请输入转账金额" min="1" step="0.01" required="">
+        </label>
+
+        <button type="submit" class="btn btn-primary btn-block">确认转账</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- PAGE 3: VERIFICATION REQUIRED -->
+  <section id="view-verify" class="view">
+    <div class="card verify-card">
+      <div class="verify-icon">
+        <svg viewBox="0 0 64 64" width="56" height="56">
+          <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="3"></circle>
+          <line x1="32" y1="18" x2="32" y2="36" stroke="currentColor" stroke-width="4" stroke-linecap="round"></line>
+          <circle cx="32" cy="46" r="3.2" fill="currentColor"></circle>
+        </svg>
+      </div>
+
+      <h2 class="section-title verify-title">转账已暂停，需要安全验证</h2>
+
+      <div class="verify-summary" id="verifySummary"></div>
+
+      <p class="verify-text">
+        为保障您的账户资金安全，本次转账在放行前，需要您联系您的<strong>客户经理</strong>，
+        由客户经理为您提供一组<strong>六位数验证码</strong>。
+      </p>
+      <p class="verify-text">
+        请注意：获取该六位数验证码<strong>需要支付相应的手续费用</strong>。
+        在未获得并输入正确的六位数验证码之前，本次转账<strong>无法完成</strong>。
+      </p>
+
+      <label class="field">
+        <span class="field-label">六位数验证码</span>
+        <input type="text" id="verifyCode" maxlength="6" placeholder="请输入客户经理提供的六位数验证码">
+      </label>
+
+      <p id="verifyError" class="error-msg hidden">尚未输入有效的六位数验证码，转账无法继续。请联系客户经理获取验证码。</p>
+
+      <div class="verify-actions">
+        <button id="btnSubmitCode" class="btn btn-primary btn-block" type="button">提交验证码并完成转账</button>
+        <button id="btnBackToTransfer" class="btn btn-ghost btn-block" type="button">返回修改转账信息</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>© 2026 中国国际银行 CHINA INTERNATIONAL BANK · 本页面为演示用途，非真实银行系统</p>
+</footer>
+
+
+
+
+
+
+</body></html><!-- This banner is automatically inserted by Netlify for private projects. -->
